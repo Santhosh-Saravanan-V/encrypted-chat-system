@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.chat.client.controllers.ChatController" stylesheets="@../css/style.css" styleClass="root">
+
+    <left>
+        <VBox styleClass="sidebar" prefWidth="290">
+            <!-- Branding -->
+            <HBox alignment="CENTER_LEFT" style="-fx-padding: 18px 20px; -fx-background-color: #0f172a;">
+                <Text text="ChatApp" style="-fx-fill: #e2e8f0; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="👤+" onAction="#handleAddFriend" styleClass="btn-icon" style="-fx-font-size: 14px;"/>
+            </HBox>
+
+            <VBox spacing="8" VBox.vgrow="ALWAYS" style="-fx-padding: 12px;">
+                <HBox spacing="6">
+                    <TextField fx:id="searchUserInput" promptText="Search users..." styleClass="text-input-glass" HBox.hgrow="ALWAYS" style="-fx-font-size: 12px;"/>
+                    <Button text="🔍" onAction="#handleSearchUser" styleClass="btn-icon"/>
+                </HBox>
+
+                <Label text="ONLINE" style="-fx-text-fill: #0d9488; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 8 0 2 4;"/>
+                <ListView fx:id="usersListView" styleClass="list-view" VBox.vgrow="ALWAYS"/>
+
+                <HBox alignment="CENTER_LEFT" spacing="8" style="-fx-padding: 6 0 0 0;">
+                    <Label text="GROUPS" style="-fx-text-fill: #0d9488; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 0 0 0 4;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="+" onAction="#handleCreateGroup" styleClass="btn-icon"/>
+                </HBox>
+                <ListView fx:id="groupsListView" styleClass="list-view" VBox.vgrow="ALWAYS"/>
+            </VBox>
+
+            <!-- Profile footer -->
+            <VBox style="-fx-padding: 12px; -fx-background-color: #0f172a;">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Circle radius="16" fill="#0d9488"/>
+                    <VBox HBox.hgrow="ALWAYS">
+                        <Label fx:id="currentUserLabel" text="..." textFill="#e2e8f0" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                        <Label fx:id="profileBadgeLabel" text="Public" textFill="#0d9488" style="-fx-font-size: 10px;"/>
+                    </VBox>
+                    <Button text="⚙" onAction="#handleSettings" styleClass="btn-icon"/>
+                    <Button text="↪" onAction="#handleLogout" styleClass="btn-danger" style="-fx-font-size: 11px; -fx-padding: 4 8;"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox styleClass="chat-pane">
+            <!-- Chat header -->
+            <HBox spacing="12" styleClass="header-bar" style="-fx-padding: 14px 20px; -fx-alignment: center-left;">
+                <Circle radius="14" fill="#1e293b" stroke="#0d9488" strokeWidth="2"/>
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label fx:id="chatHeaderLabel" text="Select a conversation" textFill="#e2e8f0" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                    <Label fx:id="typingIndicatorLabel" text="typing..." textFill="#0d9488" style="-fx-font-size: 11px;" visible="false"/>
+                </VBox>
+                <TextField fx:id="chatSearchInput" promptText="Search messages..." styleClass="text-input-glass" prefWidth="180" style="-fx-font-size: 11px;" visible="true"/>
+            </HBox>
+
+            <!-- Reply preview bar (hidden by default) -->
+            <HBox fx:id="replyPreviewBar" spacing="10" style="-fx-padding: 8px 20px; -fx-background-color: #1e293b;" visible="false" managed="false">
+                <Label text="↩" style="-fx-text-fill: #0d9488; -fx-font-size: 14px;"/>
+                <Label fx:id="replyPreviewLabel" text="" textFill="#94a3b8" style="-fx-font-size: 12px;" HBox.hgrow="ALWAYS"/>
+                <Button text="✕" onAction="#handleCancelReply" styleClass="btn-icon" style="-fx-font-size: 10px;"/>
+            </HBox>
+
+            <!-- Messages -->
+            <ListView fx:id="chatListView" styleClass="list-view" style="-fx-padding: 8px 12px;" VBox.vgrow="ALWAYS"/>
+
+            <!-- Emoji bar -->
+            <HBox spacing="4" style="-fx-padding: 6px 20px 0 20px; -fx-background-color: #0f172a;" alignment="CENTER_LEFT">
+                <Button text="😊" onAction="#handleEmoji1" styleClass="btn-emoji"/>
+                <Button text="😂" onAction="#handleEmoji2" styleClass="btn-emoji"/>
+                <Button text="❤️" onAction="#handleEmoji3" styleClass="btn-emoji"/>
+                <Button text="👍" onAction="#handleEmoji4" styleClass="btn-emoji"/>
+                <Button text="🔥" onAction="#handleEmoji5" styleClass="btn-emoji"/>
+                <Button text="😢" onAction="#handleEmoji6" styleClass="btn-emoji"/>
+                <Button text="🎉" onAction="#handleEmoji7" styleClass="btn-emoji"/>
+                <Button text="😎" onAction="#handleEmoji8" styleClass="btn-emoji"/>
+            </HBox>
+
+            <!-- Input -->
+            <HBox spacing="10" style="-fx-padding: 10px 20px 16px 20px; -fx-background-color: #0f172a;" alignment="CENTER">
+                <Button text="📎" onAction="#handleAttachFile" styleClass="btn-icon" style="-fx-font-size: 16px;"/>
+                <TextField fx:id="messageInput" promptText="Type a message..." HBox.hgrow="ALWAYS" styleClass="chat-input"/>
+                <Button text="Send" onAction="#handleSendMessage" styleClass="btn-send"/>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>

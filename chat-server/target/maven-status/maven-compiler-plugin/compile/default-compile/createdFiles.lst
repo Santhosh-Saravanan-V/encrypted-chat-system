@@ -1,0 +1,8 @@
+com\chat\server\Server.class
+com\chat\server\ClientHandler.class
+com\chat\server\config\DatabaseConfig.class
+com\chat\server\model\MessagePayload.class
+com\chat\server\dao\GroupDAO.class
+com\chat\server\dao\MessageDAO.class
+com\chat\server\model\User.class
+com\chat\server\dao\UserDAO.class

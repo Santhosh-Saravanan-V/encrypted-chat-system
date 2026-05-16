@@ -1,0 +1,136 @@
+/* ══════════════════════════════════════════════════════════════════════
+   ChatApp — Professional Dark Teal Theme
+   Palette: Deep Navy (#0a0e17) · Slate (#1e293b) · Teal (#0d9488)
+   ══════════════════════════════════════════════════════════════════════ */
+
+.root {
+    -fx-font-family: 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif;
+    -fx-background-color: #0a0e17;
+}
+
+/* ── ScrollBars ───────────────────────────────────────────────────── */
+.scroll-bar:vertical, .scroll-bar:horizontal { -fx-background-color: transparent; }
+.scroll-bar:vertical .thumb, .scroll-bar:horizontal .thumb {
+    -fx-background-color: #334155; -fx-background-radius: 10;
+}
+.scroll-bar:vertical .thumb:hover { -fx-background-color: #475569; }
+.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-pref-height: 0; -fx-pref-width: 0; }
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-shape: ""; -fx-padding: 0; }
+
+/* ── Buttons ──────────────────────────────────────────────────────── */
+.btn-primary {
+    -fx-background-color: #0d9488;
+    -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13px;
+    -fx-padding: 10 20; -fx-background-radius: 8; -fx-cursor: hand;
+}
+.btn-primary:hover { -fx-background-color: #0f766e; }
+
+.btn-secondary {
+    -fx-background-color: transparent;
+    -fx-text-fill: #0d9488; -fx-font-weight: bold; -fx-font-size: 13px;
+    -fx-padding: 10 20; -fx-border-color: #0d9488;
+    -fx-border-width: 1.5; -fx-border-radius: 6; -fx-background-radius: 8; -fx-cursor: hand;
+}
+.btn-secondary:hover { -fx-background-color: #0d9488; -fx-text-fill: white; }
+
+.btn-danger {
+    -fx-background-color: #dc2626; -fx-text-fill: white;
+    -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 5 10; -fx-cursor: hand;
+}
+.btn-danger:hover { -fx-background-color: #b91c1c; }
+
+.btn-icon {
+    -fx-background-color: #1e293b; -fx-text-fill: #94a3b8;
+    -fx-background-radius: 6; -fx-padding: 6 10; -fx-cursor: hand;
+    -fx-border-color: #334155; -fx-border-radius: 6; -fx-border-width: 1;
+}
+.btn-icon:hover { -fx-background-color: #334155; -fx-text-fill: #e2e8f0; }
+
+.btn-send {
+    -fx-background-color: #0d9488; -fx-text-fill: white;
+    -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 10 22;
+    -fx-cursor: hand; -fx-font-size: 13px;
+}
+.btn-send:hover { -fx-background-color: #0f766e; }
+
+.btn-action {
+    -fx-background-color: #0d9488; -fx-text-fill: white;
+    -fx-background-radius: 50; -fx-font-weight: bold; -fx-cursor: hand;
+    -fx-padding: 4 8;
+}
+.btn-action:hover { -fx-background-color: #0f766e; }
+
+.btn-emoji {
+    -fx-background-color: transparent; -fx-font-size: 16px;
+    -fx-cursor: hand; -fx-padding: 2 5;
+}
+.btn-emoji:hover { -fx-background-color: #1e293b; -fx-background-radius: 6; }
+
+/* ── Text Fields ──────────────────────────────────────────────────── */
+.text-input-glass {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155; -fx-border-radius: 8; -fx-background-radius: 8;
+    -fx-text-fill: #e2e8f0; -fx-prompt-text-fill: #64748b;
+    -fx-padding: 10; -fx-font-size: 13px;
+}
+.text-input-glass:focused { -fx-border-color: #0d9488; }
+
+.chat-input {
+    -fx-background-color: #1e293b; -fx-border-color: #334155;
+    -fx-background-radius: 20; -fx-border-radius: 20;
+    -fx-text-fill: #e2e8f0; -fx-padding: 10 18;
+    -fx-prompt-text-fill: #64748b; -fx-font-size: 13px;
+}
+.chat-input:focused { -fx-border-color: #0d9488; -fx-background-color: #1e293b; }
+
+/* ── Lists ────────────────────────────────────────────────────────── */
+.list-view {
+    -fx-background-color: transparent;
+    -fx-control-inner-background: transparent;
+}
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cbd5e1; -fx-padding: 8 10; -fx-font-size: 13px;
+}
+.list-cell:filled:hover {
+    -fx-background-color: #1e293b; -fx-background-radius: 6;
+}
+.list-cell:filled:selected {
+    -fx-background-color: rgba(13, 148, 136, 0.15);
+    -fx-border-color: #0d9488; -fx-border-width: 0 0 0 3;
+}
+
+/* ── Containers ───────────────────────────────────────────────────── */
+.glass-panel {
+    -fx-background-color: #111827;
+    -fx-background-radius: 12;
+    -fx-border-color: #1e293b; -fx-border-radius: 12; -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.4), 20, 0, 0, 8);
+}
+
+.sidebar {
+    -fx-background-color: #111827;
+    -fx-border-color: #1e293b; -fx-border-width: 0 1 0 0;
+}
+
+.chat-pane { -fx-background-color: #0a0e17; }
+
+.header-bar {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #1e293b; -fx-border-width: 0 0 1 0;
+}
+
+.footer-bar { -fx-background-color: #0f172a; }
+
+/* ── Radio Buttons ────────────────────────────────────────────────── */
+.radio-button .radio { -fx-background-color: #1e293b; -fx-border-color: #475569; }
+.radio-button:selected .radio { -fx-background-color: #0d9488; -fx-border-color: #0d9488; }
+.radio-button .dot { -fx-background-color: white; }
+
+/* ── Context Menus ────────────────────────────────────────────────── */
+.context-menu {
+    -fx-background-color: #1e293b; -fx-border-color: #334155;
+    -fx-background-radius: 8; -fx-border-radius: 8;
+}
+.menu-item { -fx-text-fill: #e2e8f0; }
+.menu-item:focused { -fx-background-color: #334155; }

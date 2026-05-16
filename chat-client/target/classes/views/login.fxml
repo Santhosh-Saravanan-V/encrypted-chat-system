@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.chat.client.controllers.LoginController" stylesheets="@../css/style.css" styleClass="root">
+
+    <VBox alignment="CENTER" spacing="20" maxWidth="380" maxHeight="520" styleClass="glass-panel">
+        <padding><Insets bottom="35" left="30" right="30" top="35"/></padding>
+
+        <VBox alignment="CENTER" spacing="4">
+            <Text text="ChatApp" style="-fx-font-size: 30px; -fx-fill: #e2e8f0; -fx-font-weight: bold;"/>
+            <Text text="Secure. Private. Encrypted." style="-fx-font-size: 13px; -fx-fill: #64748b;"/>
+        </VBox>
+
+        <Label fx:id="messageLabel" wrapText="true" textAlignment="CENTER" style="-fx-font-size: 12px; -fx-text-fill: #94a3b8; -fx-font-weight: bold;"/>
+
+        <VBox spacing="12" maxWidth="320">
+            <TextField fx:id="emailField" promptText="Email (for Sign Up)" styleClass="text-input-glass"/>
+            <TextField fx:id="usernameField" promptText="Username or Email" styleClass="text-input-glass"/>
+            <PasswordField fx:id="passwordField" promptText="Password" styleClass="text-input-glass"/>
+
+            <!-- Profile Type -->
+            <HBox spacing="16" alignment="CENTER" style="-fx-padding: 5 0 0 0;">
+                <fx:define>
+                    <ToggleGroup fx:id="profileToggle"/>
+                </fx:define>
+                <RadioButton text="Public Profile" toggleGroup="$profileToggle" selected="true" userData="PUBLIC" style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;"/>
+                <RadioButton text="Private Profile" toggleGroup="$profileToggle" userData="PRIVATE" style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;"/>
+            </HBox>
+
+            <VBox spacing="8" alignment="CENTER" style="-fx-padding: 8 0 0 0;">
+                <Button text="Login" onAction="#handleLogin" maxWidth="Infinity" styleClass="btn-primary"/>
+                <Button text="Sign Up" onAction="#handleSignup" maxWidth="Infinity" styleClass="btn-secondary"/>
+            </VBox>
+        </VBox>
+    </VBox>
+</StackPane>

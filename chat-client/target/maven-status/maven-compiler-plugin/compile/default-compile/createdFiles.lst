@@ -1,0 +1,10 @@
+com\chat\client\controllers\SessionContext.class
+com\chat\client\NetworkClient.class
+com\chat\client\NetworkClient$MessageListener.class
+com\chat\client\controllers\ChatController$1.class
+com\chat\client\controllers\ChatController$ChatBubbleCell.class
+com\chat\client\crypto\CryptoUtil.class
+com\chat\client\controllers\LoginController.class
+com\chat\client\Main.class
+com\chat\client\controllers\ChatController.class
+com\chat\client\model\MessagePayload.class
